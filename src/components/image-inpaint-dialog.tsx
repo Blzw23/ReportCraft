@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { getAdapter } from "../lib/ai";
 import type { GenerateResult } from "../lib/ai/types";
 import type { AiProvider } from "../types";
+import { createInpaintMaskImageData } from "../lib/inpaint-mask";
 
 type ImageEditTarget = {
   getPos: () => number;
@@ -50,9 +51,30 @@ function imageToBlob(src: string): Promise<Blob> {
   });
 }
 
-function canvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {
+function inpaintMaskCanvasToBlob(canvas: HTMLCanvasElement): Promise<Blob> {
   return new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => {
+    const context = canvas.getContext("2d");
+    if (!context) {
+      reject(new Error("无法读取 mask。"));
+      return;
+    }
+
+    const maskCanvas = document.createElement("canvas");
+    maskCanvas.width = canvas.width;
+    maskCanvas.height = canvas.height;
+    const maskContext = maskCanvas.getContext("2d");
+    if (!maskContext) {
+      reject(new Error("无法生成 mask。"));
+      return;
+    }
+
+    maskContext.putImageData(
+      createInpaintMaskImageData(context.getImageData(0, 0, canvas.width, canvas.height)),
+      0,
+      0
+    );
+
+    maskCanvas.toBlob((blob) => {
       if (blob) {
         resolve(blob);
       } else {
@@ -242,7 +264,7 @@ export function ImageInpaintDialog(props: ImageInpaintDialogProps) {
         provider,
         model: imageModel,
         image: await imageToBlob(target.content),
-        mask: await canvasToBlob(maskCanvas),
+        mask: await inpaintMaskCanvasToBlob(maskCanvas),
         prompt
       });
       setResult(nextResult);
