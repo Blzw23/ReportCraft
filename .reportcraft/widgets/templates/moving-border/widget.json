@@ -1,0 +1,18 @@
+{
+  "id": "moving-border",
+  "name": "流动边框",
+  "category": "装饰组件",
+  "sourceType": "react-component-prompt",
+  "sourcePromptPath": "source-prompt.md",
+  "outputKind": "html",
+  "description": "把 React/Tailwind/GSAP 的 Moving Border 组件灵感转成可插入文档的自包含 HTML/CSS/SVG 小部件。",
+  "generationRule": "读取 source-prompt.md 的组件意图和视觉效果，生成一个自包含 HTML/CSS/SVG 小部件。不要依赖 React、Tailwind、GSAP、外部 JS 或远程资源。所有 class 名必须使用 rc-widget-moving-border 前缀。输出内容要能直接插入 ReportCraft 文档，并且适合导出 HTML/PDF。",
+  "defaults": {
+    "title": "重点事项",
+    "description": "这里写正文内容",
+    "colors": ["#84b5ff", "#dad7f8", "#cb92ff"],
+    "radius": 12,
+    "borderWidth": 2
+  },
+  "version": 1
+}

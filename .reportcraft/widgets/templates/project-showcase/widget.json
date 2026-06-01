@@ -1,0 +1,18 @@
+{
+  "id": "project-showcase",
+  "name": "项目展示",
+  "category": "内容展示",
+  "sourceType": "react-component-prompt",
+  "sourcePromptPath": "source-prompt.md",
+  "outputKind": "html",
+  "description": "把 React 项目展示组件灵感转成适合展示项目、里程碑、模块成果的自包含小部件。",
+  "generationRule": "读取 source-prompt.md 的组件意图和视觉效果，生成一个自包含 HTML/CSS/SVG 小部件。不要依赖 React、Tailwind、Lucide、外部 JS 或远程资源。不要使用远程图片，可用渐变块、内联 SVG 或纯 CSS 视觉占位替代。所有 class 名必须使用 rc-widget-project-showcase 前缀。输出内容要能直接插入 ReportCraft 文档，并且适合导出 HTML/PDF。",
+  "defaults": {
+    "title": "项目进展",
+    "items": [
+      { "name": "ReportCraft", "description": "本地文档工作台", "year": "2026" },
+      { "name": "Widget Library", "description": "可复用小部件模板", "year": "2026" }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,18 @@
+{
+  "id": "testimonial-v2",
+  "name": "评价墙",
+  "category": "内容展示",
+  "sourceType": "react-component-prompt",
+  "sourcePromptPath": "source-prompt.md",
+  "outputKind": "html",
+  "description": "把 React/Framer Motion 的 testimonial 组件灵感转成适合展示反馈、复盘语录或用户声音的自包含小部件。",
+  "generationRule": "读取 source-prompt.md 的组件意图和视觉效果，生成一个自包含 HTML/CSS/SVG 小部件。不要依赖 React、Tailwind、Framer Motion、Lucide、外部 JS 或远程资源。不要使用远程头像图片，可用纯 CSS 头像或内联 SVG 占位。所有 class 名必须使用 rc-widget-testimonial-v2 前缀。输出内容要能直接插入 ReportCraft 文档，并且适合导出 HTML/PDF。",
+  "defaults": {
+    "title": "关键反馈",
+    "items": [
+      { "name": "业务方", "role": "需求反馈", "text": "这个版本让信息同步更清晰。" },
+      { "name": "研发", "role": "执行反馈", "text": "流程拆分后，风险更容易提前发现。" }
+    ]
+  },
+  "version": 1
+}

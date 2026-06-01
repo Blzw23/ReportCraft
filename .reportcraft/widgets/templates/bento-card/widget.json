@@ -1,0 +1,19 @@
+{
+  "id": "bento-card",
+  "name": "Bento 卡片",
+  "category": "信息卡片",
+  "sourceType": "react-component-prompt",
+  "sourcePromptPath": "source-prompt.md",
+  "outputKind": "html",
+  "description": "把 React/Motion/Hugeicons 的 Bento 卡片组件灵感转成适合承载模块摘要、功能入口或复盘结论的自包含小部件。",
+  "generationRule": "读取 source-prompt.md 的组件意图和视觉效果，生成一个自包含 HTML/CSS/SVG 小部件。不要依赖 React、Tailwind、Motion、Hugeicons、外部 JS 或远程资源。图标使用内联 SVG 或纯 CSS 简化符号。所有 class 名必须使用 rc-widget-bento-card 前缀。输出内容要能直接插入 ReportCraft 文档，并且适合导出 HTML/PDF。",
+  "defaults": {
+    "title": "模块概览",
+    "cards": [
+      { "label": "进展", "value": "稳定推进" },
+      { "label": "风险", "value": "需持续关注" },
+      { "label": "下周", "value": "聚焦验收" }
+    ]
+  },
+  "version": 1
+}

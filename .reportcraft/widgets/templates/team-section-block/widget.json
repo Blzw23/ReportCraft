@@ -1,0 +1,18 @@
+{
+  "id": "team-section-block",
+  "name": "团队区块",
+  "category": "人员组织",
+  "sourceType": "react-component-prompt",
+  "sourcePromptPath": "source-prompt.md",
+  "outputKind": "html",
+  "description": "把 shadcn/Framer Motion 的团队展示组件灵感转成适合展示项目成员、负责人或协作关系的自包含小部件。",
+  "generationRule": "读取 source-prompt.md 的组件意图和视觉效果，生成一个自包含 HTML/CSS/SVG 小部件。不要依赖 React、Tailwind、shadcn、Framer Motion、Lucide、外部 JS 或远程资源。不要使用远程头像，可用纯 CSS 头像或内联 SVG 占位。所有 class 名必须使用 rc-widget-team-section-block 前缀。输出内容要能直接插入 ReportCraft 文档，并且适合导出 HTML/PDF。",
+  "defaults": {
+    "title": "协作成员",
+    "members": [
+      { "name": "产品", "role": "需求与验收", "skills": ["目标", "范围", "验收"] },
+      { "name": "研发", "role": "实现与联调", "skills": ["开发", "质量", "交付"] }
+    ]
+  },
+  "version": 1
+}

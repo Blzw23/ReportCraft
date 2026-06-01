@@ -1,0 +1,20 @@
+{
+  "id": "bar-chart",
+  "name": "交互柱状图",
+  "category": "数据图表",
+  "sourceType": "react-component-prompt",
+  "sourcePromptPath": "source-prompt.md",
+  "outputKind": "html",
+  "description": "把 React/Visx/Motion 的柱状图组件灵感转成适合周报数据展示的自包含图表小部件。",
+  "generationRule": "读取 source-prompt.md 的组件意图和视觉效果，生成一个自包含 HTML/CSS/SVG 小部件。不要依赖 React、Tailwind、Visx、Motion、外部 JS 或远程资源。所有 class 名必须使用 rc-widget-bar-chart 前缀。输出内容要能直接插入 ReportCraft 文档，并且适合导出 HTML/PDF。",
+  "defaults": {
+    "title": "本周数据对比",
+    "description": "展示关键指标的分类对比。",
+    "data": [
+      { "label": "需求", "value": 18 },
+      { "label": "开发", "value": 12 },
+      { "label": "上线", "value": 7 }
+    ]
+  },
+  "version": 1
+}

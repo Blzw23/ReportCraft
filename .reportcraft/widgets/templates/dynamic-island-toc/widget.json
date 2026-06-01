@@ -1,0 +1,16 @@
+{
+  "id": "dynamic-island-toc",
+  "name": "灵动岛目录",
+  "category": "导航组件",
+  "sourceType": "react-component-prompt",
+  "sourcePromptPath": "source-prompt.md",
+  "outputKind": "html",
+  "description": "把 Dynamic Island TOC 组件灵感转成可用于长文目录、章节摘要或阅读进度提示的自包含小部件。",
+  "generationRule": "读取 source-prompt.md 的组件意图和视觉效果，生成一个自包含 HTML/CSS/SVG 小部件。不要依赖 React、Tailwind、Motion、Lucide、外部 JS 或远程资源。因为 ReportCraft 导出 PDF/HTML 需要稳定，最终输出以静态目录卡片或轻量 CSS 效果为主，不实现真实滚动监听。所有 class 名必须使用 rc-widget-dynamic-island-toc 前缀。输出内容要能直接插入 ReportCraft 文档，并且适合导出 HTML/PDF。",
+  "defaults": {
+    "title": "文档目录",
+    "progress": 68,
+    "items": ["本周目标", "关键进展", "风险问题", "下周计划"]
+  },
+  "version": 1
+}
