@@ -7,7 +7,7 @@ The project is currently designed for single-user local use.
 ## Features
 
 - Clean document editor built with React, Vite, and Tiptap.
-- Markdown import and static HTML export.
+- Markdown import, HTML import, and static HTML export.
 - PDF export through the browser print flow.
 - Local workspace directory support for `.report.json` documents.
 - Draggable artifact widgets for generated SVG, HTML, Mermaid, table, and image content.
@@ -103,6 +103,8 @@ Current templates include:
 ReportCraft can open a local workspace directory and scan `.report.json` files recursively. This uses the browser File System Access API, so Chrome or Edge is recommended for workspace features.
 
 Documents are saved as JSON with HTML content inside. Generated visual assets are stored as artifact widgets in the document so the file can be reopened later without rerunning AI generation.
+
+Use `导入 HTML` to parse a local `.html` or `.htm` file into the document editor. The importer extracts the page body, removes unsafe tags and attributes, then normalizes headings, paragraphs, lists, tables, images, and code blocks into the editor's HTML document format.
 
 ## Security Notes
 

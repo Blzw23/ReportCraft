@@ -7,6 +7,7 @@ type DocumentToolbarProps = {
   onSave: () => void;
   onOpen: () => void;
   onImportMarkdown: () => void;
+  onImportHtml: () => void;
   onExport: () => void;
   onExportPdf: () => void;
   isAiPanelVisible: boolean;
@@ -67,6 +68,9 @@ export function DocumentToolbar(props: DocumentToolbarProps) {
       <div className="toolbar__cluster toolbar__cluster--actions">
         <button className="toolbar__button" type="button" onClick={props.onImportMarkdown}>
           导入 Markdown
+        </button>
+        <button className="toolbar__button" type="button" onClick={props.onImportHtml}>
+          导入 HTML
         </button>
         <button className="toolbar__button" type="button" onClick={props.onOpen}>
           打开

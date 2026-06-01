@@ -3,6 +3,7 @@ import { parseSeededProviders } from "./lib/env";
 import { createEmptyDocument } from "./lib/constants";
 import { loadReportDocument, saveReportDocument } from "./lib/storage";
 import { markdownToHtml } from "./lib/markdown";
+import { htmlToDocumentHtml } from "./lib/html-import";
 import { buildExportHtml, buildPrintHtml } from "./lib/export-html";
 import { detectArtifactKind } from "./lib/content-detection";
 import { tableTextToHtml } from "./lib/table-format";
@@ -40,6 +41,19 @@ function toDocument(contentHtml: string, title: string, existing?: ReportDocumen
   };
 }
 
+function readBrowserFileText(file: File): Promise<string> {
+  if (typeof file.text === "function") {
+    return file.text();
+  }
+
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result ?? ""));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(file);
+  });
+}
+
 function readTextFile(accept: string): Promise<string | null> {
   return new Promise((resolve) => {
     const input = document.createElement("input");
@@ -52,7 +66,7 @@ function readTextFile(accept: string): Promise<string | null> {
         return;
       }
 
-      resolve(await file.text());
+      resolve(await readBrowserFileText(file));
     };
     input.click();
   });
@@ -214,6 +228,17 @@ export default function App() {
     setContentHtml(html);
   };
 
+  const importHtml = async () => {
+    const raw = await readTextFile(".html,.htm,.txt");
+    if (!raw) {
+      return;
+    }
+
+    const html = htmlToDocumentHtml(raw);
+    editor?.commands.setContent(html);
+    setContentHtml(html);
+  };
+
   const exportHtml = () => {
     const finalHtml = buildExportHtml({
       title: documentTitle,
@@ -274,6 +299,7 @@ export default function App() {
           onSave={saveDocument}
           onOpen={openDocument}
           onImportMarkdown={importMarkdown}
+          onImportHtml={importHtml}
           onExport={exportHtml}
           onExportPdf={exportPdf}
           isAiPanelVisible={isAiPanelVisible}

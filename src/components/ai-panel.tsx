@@ -27,6 +27,7 @@ export function AiPanel(props: AiPanelProps) {
   const provider = props.providers.find((item) => item.id === selectedProviderId) ?? props.providers[0];
   const selectedWidget = WIDGET_TEMPLATES.find((template) => template.id === selectedWidgetId) ?? WIDGET_TEMPLATES[0];
   const filteredModels = (provider?.models ?? []).filter((item) => item.capabilities.includes(selectedMode));
+  const modelOptions = filteredModels.length > 0 ? filteredModels : (provider?.models ?? []);
   const model =
     filteredModels.find((item) => item.id === selectedModelId) ??
     filteredModels[0] ??
@@ -88,6 +89,29 @@ export function AiPanel(props: AiPanelProps) {
           </button>
         </div>
       </div>
+
+      <label className="field">
+        Provider
+        <select value={provider?.id ?? ""} onChange={(event) => setSelectedProviderId(event.target.value)}>
+          {props.providers.length === 0 ? <option value="">未配置</option> : null}
+          {props.providers.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="field">
+        Model
+        <select value={model?.id ?? ""} onChange={(event) => setSelectedModelId(event.target.value)}>
+          {modelOptions.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <label className="field">
         风格
